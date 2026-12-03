@@ -86,6 +86,7 @@ jobs:
           - os: macos-latest
             description: 'on macOS'
             php-version: '8.6'
+            FAST_LINT_TEST_CASES: 1
           - os: windows-latest
             description: 'on Windows'
             php-version: '8.6'
