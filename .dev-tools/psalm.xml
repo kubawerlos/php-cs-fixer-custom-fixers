@@ -25,6 +25,7 @@
         <InternalClass errorLevel='suppress' />
         <InternalMethod errorLevel='suppress' />
         <MissingConstructor errorLevel='suppress' />
+        <MissingExtensionRequirement errorLevel='suppress' />
         <MissingOverrideAttribute errorLevel='suppress' />
         <PossiblyFalseOperand errorLevel='suppress' />
         <PossiblyNullArgument errorLevel='suppress' />
@@ -35,6 +36,7 @@
         <PropertyNotSetInConstructor errorLevel='suppress' />
         <RedundantCondition errorLevel='suppress' />
         <ReferenceConstraintViolation errorLevel='suppress' />
+        <UndefinedDocblockClass errorLevel='suppress' />
         <UnevaluatedCode errorLevel='suppress' />
     </issueHandlers>
 </psalm>

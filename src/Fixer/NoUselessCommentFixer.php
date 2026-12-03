@@ -76,7 +76,6 @@ class Foo {
                 continue;
             }
 
-            /** @psalm-var int $id */
             $id = $tokens[$index]->getId();
 
             $tokens[$index] = new Token([$id, $newContent]);
