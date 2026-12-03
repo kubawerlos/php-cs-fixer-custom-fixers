@@ -12,19 +12,12 @@ concurrency:
 
 jobs:
   analyse:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - php-version: '8.5'
-          - php-version: '8.6'
-    name: Analyse (PHP ${{ matrix.php-version }})
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php-version }}
+          php-version: '8.6'
           extensions: none, curl, dom, iconv, json, mbstring, opcache, openssl, posix, simplexml, tokenizer, xml, xmlwriter
           ini-file: development
           ini-values: disable_functions=
@@ -34,8 +27,7 @@ jobs:
       - run: composer update --no-progress
       - run: "sed -i 's#constant: 0#constant: 100#g' .dev-tools/phpstan.neon"
       - run: "sed -i 's#^parameters:#parameters:\\n  phpVersion: 80300#g' .dev-tools/phpstan.neon"
-      - if: matrix.php-version == '8.6'
-        run: "sed -i 's#phpmd analyze#phpmd analyze --threads 1#g' .dev-tools/composer.json"
+      - run: "sed -i 's#phpmd analyze#phpmd analyze --threads 1#g' .dev-tools/composer.json"
       - run: composer prepare-dev-tools
       - run: ./vendor/bin/php-cs-fixer fix --quiet --rules=PhpCsFixerCustomFixers/typed_class_constant || exit 0
       - run: composer analyse
@@ -72,40 +64,42 @@ jobs:
           - os: ubuntu-latest
             php-version: '8.4'
           - os: ubuntu-latest
+            php-version: '8.5'
+          - os: ubuntu-latest
             description: 'with calculating code coverage and Infection'
             calculate-coverage: true
             phpunit-flags: '--log-junit=./junit.xml --coverage-clover=./coverage-clover.xml'
-            php-version: '8.5'
+            php-version: '8.6'
             FAST_LINT_TEST_CASES: 1
           - os: ubuntu-latest
             description: 'with PHP CS Fixer from master'
             with-php-cs-fixer-from-master: true
-            php-version: '8.5'
+            php-version: '8.6'
           - os: ubuntu-latest
             description: 'with shim package'
             use-shim-package: true
-            php-version: '8.5'
+            php-version: '8.6'
           - os: ubuntu-latest
             description: 'with bootstrap'
             with-bootstrap: true
-            php-version: '8.5'
+            php-version: '8.6'
           - os: macos-latest
             description: 'on macOS'
-            php-version: '8.5'
+            php-version: '8.6'
           - os: windows-latest
             description: 'on Windows'
-            php-version: '8.5'
+            php-version: '8.6'
             FAST_LINT_TEST_CASES: 1
           - os: ubuntu-latest
             description: 'with PHPUnit 12'
-            php-version: '8.5'
+            php-version: '8.6'
             use-phpunit-version: ^12.5.19
           - os: ubuntu-latest
             description: 'with PHPUnit 13'
-            php-version: '8.5'
+            php-version: '8.6'
             use-phpunit-version: ^13.1.3
           - os: ubuntu-latest
-            php-version: '8.6'
+            php-version: '8.7'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     env:
