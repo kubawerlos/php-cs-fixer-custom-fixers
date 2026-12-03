@@ -289,6 +289,21 @@ final class TypedClassConstantFixerTest extends AbstractFixerTestCase
             '<?php new class () { public const BAR = 0; };',
         ];
 
+        yield 'enum' => [
+            '<?php enum Foo { public const int BAR = 0; }',
+            '<?php enum Foo { public const BAR = 0; }',
+        ];
+
+        yield 'interface' => [
+            '<?php interface Foo { public const int BAR = 0; }',
+            '<?php interface Foo { public const BAR = 0; }',
+        ];
+
+        yield 'trait' => [
+            '<?php trait Foo { public const int BAR = 0; }',
+            '<?php trait Foo { public const BAR = 0; }',
+        ];
+
         yield 'unknown other constant' => [
             '<?php class Foo { public const mixed BAR = CONSTANT_FROM_FAR_AWAY; }',
             '<?php class Foo { public const BAR = CONSTANT_FROM_FAR_AWAY; }',

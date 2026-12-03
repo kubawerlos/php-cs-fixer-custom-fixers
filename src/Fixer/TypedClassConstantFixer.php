@@ -58,7 +58,7 @@ final class TypedClassConstantFixer extends AbstractFixer
 
     public function isCandidate(Tokens $tokens): bool
     {
-        return $tokens->isAllTokenKindsFound([\T_CLASS, \T_CONST]);
+        return $tokens->isTokenKindFound(\T_CONST) && $tokens->isAnyTokenKindsFound(Token::getClassyTokenKinds());
     }
 
     public function isRisky(): bool
@@ -69,7 +69,7 @@ final class TypedClassConstantFixer extends AbstractFixer
     public function fix(\SplFileInfo $file, Tokens $tokens): void
     {
         for ($index = $tokens->count() - 1; $index > 0; $index--) {
-            if (!$tokens[$index]->isGivenKind(\T_CLASS)) {
+            if (!$tokens[$index]->isClassy()) {
                 continue;
             }
 
