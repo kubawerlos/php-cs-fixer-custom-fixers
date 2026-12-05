@@ -123,10 +123,7 @@ class Foo {
 
         \krsort($this->tokensToInsert);
 
-        /**
-         * @var int         $index
-         * @var list<Token> $tokensToInsert
-         */
+        /** @var list<Token> $tokensToInsert */
         foreach ($this->tokensToInsert as $index => $tokensToInsert) {
             $tokens->insertAt($index, $tokensToInsert);
         }
