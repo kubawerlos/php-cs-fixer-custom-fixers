@@ -22,13 +22,13 @@ use Symfony\Component\Console\Tester\CommandTester;
  * @internal
  *
  * @requires PHP >= 8.4.0
- * @requires PHPUnit < 13.0.0
+ * @requires PHPUnit >= 13.0.0
  *
  * @covers \PhpCsFixerCustomFixersDev\Readme\ReadmeCommand
  */
 #[CoversClass(ReadmeCommand::class)]
 #[RequiresPhp('>= 8.4.0')]
-#[RequiresPhpunit('< 13.0.0')]
+#[RequiresPhpunit('>= 13.0.0')]
 final class ReadmeCommandTest extends TestCase
 {
     public function testReadmeIsUpToDate(): void

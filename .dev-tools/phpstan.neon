@@ -9,6 +9,8 @@ parameters:
   ignoreErrors:
     - message: '~internal (class|method) PhpCsFixer(CustomFixers(Dev)?)?\\~'
     - identifier: shipmonk.checkedExceptionInYieldingMethod
+    - identifier: phpunit.attributeRequiresPhpVersion
+      path: ../tests/Fixer/PhpdocTagNoNamedArgumentsFixerTest.php
   paths:
     - ../src
     - ../tests
