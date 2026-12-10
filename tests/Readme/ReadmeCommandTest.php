@@ -12,7 +12,7 @@
 namespace Tests\Readme;
 
 use PhpCsFixerCustomFixersDev\Readme\ReadmeCommand;
-use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\RequiresPhp;
 use PHPUnit\Framework\Attributes\RequiresPhpunit;
 use PHPUnit\Framework\TestCase;
@@ -24,9 +24,9 @@ use Symfony\Component\Console\Tester\CommandTester;
  * @requires PHP >= 8.4.0
  * @requires PHPUnit >= 13.0.0
  *
- * @covers \PhpCsFixerCustomFixersDev\Readme\ReadmeCommand
+ * @coversNothing
  */
-#[CoversClass(ReadmeCommand::class)]
+#[CoversNothing]
 #[RequiresPhp('>= 8.4.0')]
 #[RequiresPhpunit('>= 13.0.0')]
 final class ReadmeCommandTest extends TestCase
