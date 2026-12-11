@@ -13,7 +13,7 @@
         "phpstan/phpstan-phpunit": "^2.1.7",
         "phpstan/phpstan-strict-rules": "^2.1.3",
         "shipmonk/composer-dependency-analyser": "^1.8.4",
-        "shipmonk/dead-code-detector": "^1.5.0",
+        "shipmonk/dead-code-detector": "^1.6.0",
         "shipmonk/phpstan-rules": "^4.4.1",
         "squizlabs/php_codesniffer": "^4.0.4",
         "tomasvotruba/type-coverage": "^2.5.1",
