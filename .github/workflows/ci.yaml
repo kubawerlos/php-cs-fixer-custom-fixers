@@ -76,6 +76,11 @@ jobs:
             with-php-cs-fixer-from-master: true
             php-version: '8.6'
           - os: ubuntu-latest
+            description: 'with PHPUnit from main'
+            with-phpunit-from-main: true
+            phpunit-flags: '--parallel=auto'
+            php-version: '8.6'
+          - os: ubuntu-latest
             description: 'with shim package'
             use-shim-package: true
             php-version: '8.6'
@@ -129,6 +134,12 @@ jobs:
 
       - if: matrix.with-php-cs-fixer-from-master
         run: composer require friendsofphp/php-cs-fixer:dev-master --no-update
+
+      - if: matrix.with-phpunit-from-main
+        run: |
+          composer config minimum-stability dev
+          composer config prefer-stable true
+          composer require --dev phpunit/phpunit:dev-main --no-update
 
       - run: composer update --no-progress --classmap-authoritative ${{ matrix.composer-flags }}
 
