@@ -102,6 +102,14 @@ final class PriorityTest extends TestCase
         foreach (Finder::create()->files()->in(__DIR__ . '/priority_fixtures') as $test) {
             $fileName = $test->getBasename('.test');
 
+            // TODO: remove with the "return_type_declaration" fixture when minimum PHP CS Fixer version has "colon_space"
+            $unsupportedFileName = \class_exists('PhpCsFixer\\Fixer\\Whitespace\\ColonSpaceFixer')
+                ? 'Custom_data_provider_return_type,return_type_declaration'
+                : 'Custom_data_provider_return_type,colon_space';
+            if ($fileName === $unsupportedFileName) {
+                continue;
+            }
+
             [$firstFixer, $secondFixer] = \explode(',', $fileName);
 
             \preg_match('/^
