@@ -1,0 +1,21 @@
+--CONFIGURATION--
+{ "PhpCsFixerCustomFixers/data_provider_return_type": true, "colon_space": { "space_before_return_type": "one" } }
+--EXPECTED--
+<?php
+class FooTest extends TestCase {
+    /**
+     * @dataProvider provideFooCases
+     */
+    function testFoo() {}
+    function provideFooCases() : iterable {}
+}
+
+--INPUT--
+<?php
+class FooTest extends TestCase {
+    /**
+     * @dataProvider provideFooCases
+     */
+    function testFoo() {}
+    function provideFooCases() {}
+}

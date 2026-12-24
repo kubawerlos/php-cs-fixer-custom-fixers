@@ -99,7 +99,7 @@ jobs:
           - os: ubuntu-latest
             php-version: '8.7'
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       PHP_CS_FIXER_FUTURE_MODE: 1
     steps:
